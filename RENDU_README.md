@@ -128,41 +128,44 @@ Oui. Le glouton par valeur prend toujours l'objet (9, 19) en premier, ce qui blo
 
 Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise presque toujours le plus grand score ? Et si les dix objets sont presque équiprobables ?
 
-…
+Si le tirage favorise presque toujours le plus grand score, il choisit en premier l'objet A, qui possède la meilleure densité normalisée. Cependant, cet objet pèse 4 et laisse seulement 2 unités de capacité. Aucun autre objet ne peut alors être ajouté : la tentative échoue.
+
+À l'inverse, si les dix objets sont presque équiprobables, le tirage devient proche d'une sélection uniforme. Il explore davantage les objets, mais choisit rarement la bonne combinaison, qui est composée uniquement des objets B et C.
 
 ### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
 | Réglage | Succès / tentatives (total des 3 graines) | Taux |
 |---|---|---|
-| Uniforme | … | … |
-| Glouton par densité (T = 0) | … | … |
-| T = 0,05 | … | … |
-| T = 0,15 | … | … |
-| T = 0,30 | … | … |
-| T = 0,70 | … | … |
-| T = 2 | … | … |
+| Uniforme | 19 / 900 | 2,11 % |
+| Glouton par densité (T = 0) | 0 / 900 | 0 % |
+| T = 0,05 | 341 / 900 | 37,89 % |
+| T = 0,15 | 503 / 900 | 55,89 % |
+| T = 0,30 | 390 / 900 | 43,33 % |
+| T = 0,70 | 121 / 900 | 13,44 % |
+| T = 2 | 42 / 900 | 4,67 % |
 
 ### Question 8 — courbe et analyse
 
-![Taux de succès en fonction de T](chemin/vers/notre_courbe.png)
+![Taux de succès en fonction de T](resultats/courbe_temperature.png)
 
-**Meilleur réglage essayé :** …
+**Meilleur réglage essayé : ** Softmax avec une température T = 0,15, avec un taux de réussite de 55,89 % (503 succès sur 900 tentatives).
 
 **Explication de sa position** (rôle du premier choix, objets encore admissibles au deuxième tirage) :
 
-…
+La première sélection est déterminante. Pour atteindre la cible de valeur 10 avec une capacité de 6, il faut sélectionner les objets B et C, qui ont chacun un poids de 3 et une valeur de 5.
 
----
+Si l'objet A est choisi en premier, la capacité restante est insuffisante pour ajouter un autre objet. Si un objet D est choisi, même en ajoutant B ou C, la valeur totale reste inférieure à la cible.
+
+Après le premier choix, le programme recalcule les objets encore admissibles en fonction de la capacité restante. Le deuxième tirage s'effectue donc uniquement parmi ces objets.
+
+La température contrôle le degré d'aléatoire du Softmax. Une température trop faible favorise fortement les meilleurs scores, tandis qu'une température élevée rend les choix plus uniformes. Dans nos expériences, T = 0,15 donne le meilleur compromis entre exploitation des bons scores et exploration aléatoire.
+
 
 ## 4. Approfondissement (facultatif)
 
-Tableau ou fichier CSV de référence : …
+Tableau ou fichier CSV de référence : "resultats/partie3_compromis10.csv"
 
-1. Deux cibles sur la même instance : …
-2. Les trois tailles à fraction d'optimum fixée : …
-3. Comparaison des deux familles : …
-4. Effet de la taille, conclusion : …
-5. Comment interpréter un taux mesuré de 0 % : …
+Les expériences supplémentaires de cette section n'ont pas été réalisées dans le cadre de notre travail. Nous nous sommes concentrés sur le protocole expérimental principal de la partie 3.
 
 ---
 
@@ -170,7 +173,7 @@ Tableau ou fichier CSV de référence : …
 
 En deux phrases : quelle partie du tirage serait réutilisable pour choisir le prochain token d'un modèle de langage, et d'où proviendraient alors les scores ?
 
-…
+Le mécanisme de tirage Softmax pourrait être réutilisé pour choisir le prochain token d'un modèle de langage, en attribuant une probabilité à chaque token possible puis en effectuant un tirage aléatoire selon ces probabilités. Les scores proviendraient alors du modèle de langage, qui les calcule à partir du contexte et de son apprentissage.
 
 ---
 
@@ -178,7 +181,14 @@ En deux phrases : quelle partie du tirage serait réutilisable pour choisir le p
 
 Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et dans quelles conditions ? Appuyez chaque affirmation sur un chiffre mesuré.
 
-…
+Dans nos expériences, la stratégie Softmax avec une température de 0,15 est celle qui trouve le plus souvent une solution, avec 503 succès sur 900 tentatives, soit un taux de réussite de 55,89 %.
+
+Elle est nettement supérieure à la stratégie uniforme, qui obtient 19 succès sur 900 tentatives (2,11 %), et à la stratégie gloutonne, qui n'obtient aucun succès (0 %).
+
+Les résultats montrent qu'un tirage favorisant les objets ayant les meilleurs scores, tout en conservant une part d'aléatoire, peut être plus efficace qu'un choix totalement uniforme ou qu'un choix systématiquement glouton.
+
+Cependant, le meilleur réglage dépend de l'instance étudiée. La température 0,15 est le meilleur réglage parmi ceux testés sur `compromis_10`, et non une valeur optimale universelle.
+
 
 ---
 
