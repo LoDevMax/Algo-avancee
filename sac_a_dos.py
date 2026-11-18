@@ -1,6 +1,7 @@
 """Fonctions de base pour le problème du sac à dos 0–1."""
 import json
 from pathlib import Path
+import math 
 
 def valider(objets, K, V, indices):
     """Vérifie si les objets choisis respectent la capacité et la cible."""
@@ -104,6 +105,68 @@ def calculer_scores_densite(objets):
         scores.append(score)
 
     return scores
+
+
+
+def choisir_strategie(candidats, scores, strategie, rng, temperature=None):
+    """Choisit un candidat selon la stratégie demandée."""
+
+    # 1. Stratégie uniforme
+    if strategie == "uniforme":
+        return choisir(candidats, rng)
+
+    # Récupérer les scores des candidats admissibles
+    scores_candidats = [scores[i] for i in candidats]
+
+    # 2. Stratégie gloutonne
+    if strategie == "glouton":
+
+        meilleur_score = max(scores_candidats)
+
+        meilleurs = [
+            candidats[j]
+            for j in range(len(candidats))
+            if scores_candidats[j] == meilleur_score
+        ]
+
+        return rng.choice(meilleurs)
+
+    # 3. Stratégie Softmax
+    if strategie == "softmax":
+
+        if temperature is None or temperature <= 0:
+            raise ValueError("La temperature doit etre positive.")
+
+        maximum = max(scores_candidats)
+
+        poids = [
+            math.exp((score - maximum) / temperature)
+            for score in scores_candidats
+        ]
+
+        total = sum(poids)
+
+        probabilites = [p / total for p in poids]
+
+        # Tirage pondéré
+        u = rng.random()
+        cumul = 0
+
+        for j, probabilite in enumerate(probabilites):
+            cumul += probabilite
+
+            if u < cumul:
+                return candidats[j]
+
+        return candidats[-1]
+
+    raise ValueError("Strategie inconnue.")
+
+
+
+
+
+
 
 
 
