@@ -199,13 +199,15 @@ Cependant, le meilleur réglage dépend de l'instance étudiée. La température
 Cochez une case :
 
 - [ ] Aucun membre du groupe n'a utilisé d'outil d'IA pour ce hackathon.
-- [ ] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
+- [x] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
 
 ### Outils utilisés
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
-|---|---|---|---|
-| … | … | … | … |
+Rigo| ChatGPT (GPT-6)| Compréhension des concepts, conception, aide au codage, débogage| Partie 3 : "sac_a_dos.py", "mesure_partie3.py", expériences sur "compromis_10"
+Loïc| ChatGPT (GPT-6)| Compréhension des concepts, aide au codage, débogage | Partie 2 : "sac_a_dos.py", "/teste/partie2.py"
+Aristen, Josoa|ChatGPT (GPT-6)| Compréhension des concepts, aide au codage, débogage| Partie 2 : "sac_a_dos.py", "/teste/test_sac_a_dos.py"
+
 
 ### Principales invites (prompts)
 
@@ -217,8 +219,9 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 ### Ce que nous avons fait des réponses
 
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
-|---|---|---|---|
-| … | … | … | … |
+Partie 1 | Certaines explications sur le fonctionnement du problème du sac à dos et les conditions de validation| Les exemples de code ont été adaptés à la structure de notre projet| Les propositions qui ne respectaient pas les contraintes du problème
+Partie 2 | Les explications concernant l'évaluation des résultats et le calcul des taux de réussite| Les méthodes de mesure ont été adaptées aux instances utilisées et aux résultats de nos expériences| Les méthodes ou conclusions qui ne correspondaient pas à notre protocole expérimental
+|Partie 3 |Certaines explications et structures de fonctions|Le code a été adapté à l'architecture du projet et aux fonctions déjà présentes dans "sac_a_dos.py"|Les propositions non adaptées à notre projet ou non comprises|
 
 ### Comment nous avons vérifié
 
@@ -232,17 +235,15 @@ Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| Partie-1 | Josoa, Aristen |
+| Partie-2 | Loïc |
+| Partie-3 | Rigo |
 
 ---
 
 ## 9. Autres aides
 
-Personnes consultées hors du groupe, sites, documentation, livres :
-
-…
+ChatGPT a été utilisé comme outil d'assistance. La documentation officielle de Python et les ressources Git ont également pu être consultées pour comprendre et utiliser les outils de développement.
 
 ---
 
@@ -250,6 +251,7 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre | Date |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| Aristen | 02/12/2026 |
+| Loïc | 02/12/2026 |
+| Josoa | 02/12/2026 |
+| Rigo | 02/12/2026 |
