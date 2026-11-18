@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import math 
+import random
 
 def valider(objets, K, V, indices):
     """Vérifie si les objets choisis respectent la capacité et la cible."""
@@ -161,6 +162,57 @@ def choisir_strategie(candidats, scores, strategie, rng, temperature=None):
         return candidats[-1]
 
     raise ValueError("Strategie inconnue.")
+
+
+
+
+def tentative_partie3(objets, K, V, scores, strategie, rng, temperature=None):
+    """Construit une tentative selon la stratégie choisie."""
+
+    indices = []
+    poids_total = 0
+    valeur_totale = 0
+
+    while valeur_totale < V:
+
+        candidats = []
+
+        # Identifier les objets admissibles
+        for indice, (poids, valeur) in enumerate(objets):
+
+            if indice not in indices and poids_total + poids <= K:
+                candidats.append(indice)
+
+        # Aucun objet admissible
+        if not candidats:
+            return None
+
+        # Choisir un objet
+        indice = choisir_strategie(
+            candidats,
+            scores,
+            strategie,
+            rng,
+            temperature
+        )
+
+        # Ajouter l'objet au sac
+        indices.append(indice)
+        poids_total += objets[indice][0]
+        valeur_totale += objets[indice][1]
+
+    # Vérifier la solution obtenue
+    if valider(objets, K, V, indices):
+        return indices
+
+    return None
+
+
+
+
+
+
+
 
 
 
