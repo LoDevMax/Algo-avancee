@@ -50,3 +50,16 @@ def tentative(objets, K, V, rng):
     if valider(objets, K, V, indices):
         return indices
     return None
+
+
+def solveur_budget(objets, K, V, budget, rng):
+    """Enchaîne au plus `budget` tentatives et s'arrête au premier témoin.
+
+    Renvoie (réponse, témoin, tentatives utilisées) :
+    ("OUI", témoin, n) ou ("INCONNU", None, budget).
+    """
+    for essai in range(1, budget + 1):
+        temoin = tentative(objets, K, V, rng)
+        if temoin is not None:
+            return "OUI", temoin, essai
+    return "INCONNU", None, budget

@@ -1,7 +1,7 @@
 import random
 import unittest
 
-from sac_a_dos import choisir, tentative, valider
+from sac_a_dos import choisir, solveur_budget, tentative, valider
 
 
 class ValiderTests(unittest.TestCase):
@@ -90,6 +90,55 @@ class TentativeTests(unittest.TestCase):
         self.assertIsNotNone(resultat)
         self.assertEqual(len(resultat), len(set(resultat)))
         self.assertLessEqual(sum(objets[i][0] for i in resultat), 6)
+
+
+class SolveurBudgetTests(unittest.TestCase):
+    COURS_3 = [[4, 7], [3, 5], [3, 5]]
+
+    def test_succes_sur_cours_3(self):
+        # Le solveur trouve un témoin valide avant la fin du budget.
+        reponse, temoin, tentatives_utilisees = solveur_budget(
+            self.COURS_3, 6, 10, 100, random.Random(101)
+        )
+
+        self.assertEqual(reponse, "OUI")
+        self.assertTrue(valider(self.COURS_3, 6, 10, temoin))
+        self.assertLessEqual(tentatives_utilisees, 100)
+
+    def test_inconnu_sur_impossible_3(self):
+        # La cible 11 ne peut pas être atteinte avec ces objets.
+        resultat = solveur_budget(
+            self.COURS_3, 6, 11, 100, random.Random(101)
+        )
+
+        self.assertEqual(resultat, ("INCONNU", None, 100))
+
+    def test_budget_nul(self):
+        # Avec un budget nul, aucune tentative n'est exécutée.
+        resultat = solveur_budget(
+            self.COURS_3, 6, 10, 0, random.Random(101)
+        )
+
+        self.assertEqual(resultat, ("INCONNU", None, 0))
+
+    def test_enchainement_des_tentatives(self):
+        # La première tentative échoue avec A, puis B et C réussissent.
+        rng = TentativeTests.GenerateurControle([0, 1, 2])
+
+        resultat = solveur_budget(self.COURS_3, 6, 10, 10, rng)
+
+        self.assertEqual(resultat, ("OUI", [1, 2], 2))
+
+    def test_reproductibilite(self):
+        # Deux générateurs initialisés avec la même graine donnent le même résultat.
+        premier_resultat = solveur_budget(
+            self.COURS_3, 6, 10, 100, random.Random(202)
+        )
+        second_resultat = solveur_budget(
+            self.COURS_3, 6, 10, 100, random.Random(202)
+        )
+
+        self.assertEqual(premier_resultat, second_resultat)
 
 
 if __name__ == "__main__":
