@@ -71,76 +71,55 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 ### Questions 2 et 3 — nos choix d'implémentation
 
-- Représentation des objets, d'une décision x et d'un témoin : …
-- Ce que vérifie notre fonction de validation, dans quel ordre : …
-- Comment notre tentative liste les candidats (xⱼ = 0 et wⱼ + Σ wᵢxᵢ ≤ K) et s'arrête : …
-
-### Premier contrôle
-
-| Instance | Graine | Tentatives | Succès | Taux |
-|---|---|---|---|---|
-| `cours_3` | 101 | … | … | … |
-| `cours_3` | 202 | … | … | … |
-| `cours_3` | 303 | … | … | … |
-| **Total** | | … | … | … |
-
-Écart entre notre prédiction et notre mesure, et explication :
-
-…
-
-Notre solveur à budget sur `cours_3` et sur `impossible_3` (budget utilisé, réponse obtenue, témoin éventuel) :
-
-…
-
-**Pourquoi le solveur renvoie-t-il `INCONNU` quand toutes les tentatives échouent ? Que peut-on conclure, et que ne peut-on pas conclure ?**
-
-…
-
----
-
-## 2. Partie 2 — du score au tirage
-
 ### `qualite_6` : prévision AVANT exécution
 
-- Premier choix du glouton par valeur : … ; conséquence sur le remplissage : …
-- Premier choix du glouton par densité : … ; conséquence sur le remplissage : …
+.Premier choix du glouton par valeur : 
+  -objet (9, 19), car sa valeur 19 est supérieure à 5 ; 
+  -conséquence sur le remplissage : le sac contient un poids de 9 sur 10, il reste 1 de capacité et un objet (2, 5) ne rentre (9 + 2 = 11 > 10). On a 19 < 25, donc échec.
+.Premier choix du glouton par densité : un objet (2, 5), car sa densité 5/2 = 2,5 est supérieure à 19/9 = 2,11
+  -conséquence sur le remplissage : l'objet (9, 19) ne rentre plus (2 + 9 = 11 > 10), donc ils restent les 5 candidats, on obtient le poids 10 ≤ 10 et la valeur 25 ≥ 25, donc succès.
 
 ### Question 4 — notre tirage pondéré
 
 Comment nous calculons les probabilités, le cumul et le cas où les arrondis empêchent tout dépassement :
 
-…
+Pour T = 0 (glouton), nous cherchons le meilleur score m parmi les candidats admissibles, nous gardons ceux dont le score vaut exactement m, puis nous tirons uniformément parmi eux.
+
+Pour T > 0 (softmax), nous calculons m = max des scores des candidats, puis ai = exp((qi − m) / T) et Pi = ai / som(aj) (soustraire m évite les dépassements.
 
 ### Question 5 — calcul à la main (`cours_3`, densités brutes, T = 0,10)
 
-| Objet | Densité qᵢ | aᵢ | Pᵢ | Cumul |
-|---|---|---|---|---|
-| A | … | … | … | … |
-| B | … | … | … | … |
-| C | … | … | … | … |
+| Objet | Densité qᵢ | aᵢ                                         | Pᵢ                       | Cumul  |
+| A   | 7/4 = 1,75   | exp(0) = 1                                 | 1 / 1,8692 ≈ 0,5350      | 0,5350 |
+| B   | 5/3 ≈ 1,6667 | exp(−0,0833 / 0,10) = exp(−0,833) ≈ 0,4346 | 0,4346 / 1,8692 ≈ 0,2325 | 0,7675 |
+| C   | 5/3 ≈ 1,6667 | exp(−0,833) ≈ 0,4346                       | 0,4346 / 1,8692 ≈ 0,2325 | 1,0000 |
 
-Somme des probabilités : … · Objet tiré pour u = 0,60 : …
+Somme des probabilités : 0,5350 + 0,2325 + 0,2325 = 1 · Objet tiré pour u = 0,60 : B (le cumul de A, 0,5350, n'est pas > 0,60, celui de B, 0,7675, l'est)
 
 ### Question 6 — vérification et mesures
 
 Vérification du tirage pondéré sur une liste fixe (nombre de tirages, fréquences observées et probabilités attendues) :
 
+100 000 tirages sur [A, B, C], T = 0,10, graine 101.
+
 | Objet | Probabilité attendue | Fréquence observée |
-|---|---|---|
-| A | … | … |
-| B | … | … |
-| C | … | … |
+| A     | 0,5350               | 0,5323             |
+| B     | 0,2325               | 0,2349             |
+| C     | 0,2325               | 0,2329             |
+
 
 Mesures sur `qualite_6` (scores normalisés) :
 
+Graines 101, 202, 303 ; 300 tentatives par graine, soit 900 tentatives par politique.
+
 | Politique | Succès / tentatives | Taux |
-|---|---|---|
-| Uniforme | … | … |
-| Glouton par valeur | … | … |
-| Glouton par densité | … | … |
+| Uniforme | 751 / 900 | 83,4 % |
+| Glouton par valeur | 0 / 900 | 0 % |
+| Glouton par densité | 900 / 900 | 100 % |
 
 Les gloutons se sont-ils comportés comme prévu ? Comparaison des deux qualités :
 
+Oui. Le glouton par valeur prend toujours l'objet (9, 19) en premier, ce qui bloque le sac (poids 9, reste 1) et donne une valeur de 19 < 25 : 0 % de succès. Le glouton par densité prend toujours un objet (2, 5) en premier, puis complète avec les autres petits objets (poids 10, valeur 25) : 100 % de succès. La densité est donc la meilleure qualité sur `qualite_6`, car elle tient compte du poids, ce que la valeur seule ignore. L'uniforme se situe entre les deux : il n'échoue que si l'objet (9, 19) est tiré en premier (probabilité 1/6), car après un petit objet le gros ne rentre plus. Son taux mesuré (83,4 %) est très proche de la valeur théorique 5/6 ≈ 83,3 %. La normalisation min-max ne changeant pas l'ordre des scores, les résultats des gloutons sont identiques avec les scores bruts et normalisés.
 …
 
 ---
