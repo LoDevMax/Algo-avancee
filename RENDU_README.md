@@ -12,16 +12,16 @@
 **Groupe :** … (5 étudiants au plus) · **Mention et niveau :** …
 
 | Membre (NOM, prénom) | Compte GitHub |
-|---|---|
-| … | @… |
-| … | @… |
-| … | @… |
+| --------------------- | ------------- |
+| …                    | @…           |
+| …                    | @…           |
+| …                    | @…           |
 
-| | |
-|---|---|
-| **Dépôt** | https://github.com/… |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non |
-| **Date du dernier commit** | … |
+|                                                                                                                                                                 |                       |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| **Dépôt**                                                                                                                                               | https://github.com/… |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non             |
+| **Date du dernier commit**                                                                                                                                | …                    |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -29,13 +29,13 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 
 ## 0. Reproduire nos résultats
 
-| | |
-|---|---|
-| **Langage et version** | … |
-| **Bibliothèques utilisées** (et pourquoi) | … |
-| **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
-| **Graines** | … |
-| **Tentatives par graine et par réglage** | … |
+|                                                   |                                         |
+| ------------------------------------------------- | --------------------------------------- |
+| **Langage et version**                      | …                                      |
+| **Bibliothèques utilisées** (et pourquoi) | …                                      |
+| **Générateur pseudo-aléatoire**          | … (lequel, comment il est initialisé) |
+| **Graines**                                 | …                                      |
+| **Tentatives par graine et par réglage**   | …                                      |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
@@ -60,14 +60,22 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 ### Question 1 — à la main, sur `cours_3` (K = 6, V = 10)
 
 | Décision x | Ensemble | Poids emporté Σ wᵢxᵢ | Valeur emportée Σ vᵢxᵢ | Verdict du validateur (et raison) |
-|---|---|---|---|---|
-| (1, 1, 0) | {A, B} | … | … | … |
-| (1, 0, 0) | {A} | … | … | … |
-| (0, 1, 1) | {B, C} | … | … | … |
+| ----------- | -------- | ------------------------ | -------------------------- | --------------------------------- |
+| (1, 1, 0)   | {A, B}   | 7                        | 12                         | non valide car 7>k                |
+| (1, 0, 0)   | {A}      | 4                        | 7                          | non valide car 7<v                |
+| (0, 1, 1)   | {B, C}   | 6                        | 10                         | ok car k<=6 et V>=10              |
 
 **Prédiction** de la probabilité de succès d'une tentative uniforme, avec le raisonnement :
 
-…
+les trois objet A,B et C tiennent tous en premier choix , avec la rpobabiliter de chacun 1/3
+
+mais que si l'objet A est tirE, plus aucun objet ne tient alors que 7<v ducoup c'est un echec
+
+si c'est l'objet B , A ne peut etre additioner avec car {A,B}>k , ducoup seul C est admissible et on obtient {B,C} de valeur V=10 un succes.
+
+et si c'est C , meme cas que B un succes 
+
+ce qui nous donne un proba de succes de 2/3=66,7%
 
 ### Questions 2 et 3 — nos choix d'implémentation
 
@@ -77,12 +85,12 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 ### Premier contrôle
 
-| Instance | Graine | Tentatives | Succès | Taux |
-|---|---|---|---|---|
-| `cours_3` | 101 | … | … | … |
-| `cours_3` | 202 | … | … | … |
-| `cours_3` | 303 | … | … | … |
-| **Total** | | … | … | … |
+| Instance        | Graine | Tentatives | Succès | Taux |
+| --------------- | ------ | ---------- | ------- | ---- |
+| `cours_3`     | 101    | …         | …      | …   |
+| `cours_3`     | 202    | …         | …      | …   |
+| `cours_3`     | 303    | …         | …      | …   |
+| **Total** |        | …         | …      | …   |
 
 Écart entre notre prédiction et notre mesure, et explication :
 
@@ -114,10 +122,10 @@ Comment nous calculons les probabilités, le cumul et le cas où les arrondis em
 ### Question 5 — calcul à la main (`cours_3`, densités brutes, T = 0,10)
 
 | Objet | Densité qᵢ | aᵢ | Pᵢ | Cumul |
-|---|---|---|---|---|
-| A | … | … | … | … |
-| B | … | … | … | … |
-| C | … | … | … | … |
+| ----- | ------------ | --- | --- | ----- |
+| A     | …           | …  | …  | …    |
+| B     | …           | …  | …  | …    |
+| C     | …           | …  | …  | …    |
 
 Somme des probabilités : … · Objet tiré pour u = 0,60 : …
 
@@ -126,18 +134,18 @@ Somme des probabilités : … · Objet tiré pour u = 0,60 : …
 Vérification du tirage pondéré sur une liste fixe (nombre de tirages, fréquences observées et probabilités attendues) :
 
 | Objet | Probabilité attendue | Fréquence observée |
-|---|---|---|
-| A | … | … |
-| B | … | … |
-| C | … | … |
+| ----- | --------------------- | -------------------- |
+| A     | …                    | …                   |
+| B     | …                    | …                   |
+| C     | …                    | …                   |
 
 Mesures sur `qualite_6` (scores normalisés) :
 
-| Politique | Succès / tentatives | Taux |
-|---|---|---|
-| Uniforme | … | … |
-| Glouton par valeur | … | … |
-| Glouton par densité | … | … |
+| Politique            | Succès / tentatives | Taux |
+| -------------------- | -------------------- | ---- |
+| Uniforme             | …                   | …   |
+| Glouton par valeur   | …                   | …   |
+| Glouton par densité | …                   | …   |
 
 Les gloutons se sont-ils comportés comme prévu ? Comparaison des deux qualités :
 
@@ -153,15 +161,15 @@ Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise p
 
 ### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
-| Réglage | Succès / tentatives (total des 3 graines) | Taux |
-|---|---|---|
-| Uniforme | … | … |
-| Glouton par densité (T = 0) | … | … |
-| T = 0,05 | … | … |
-| T = 0,15 | … | … |
-| T = 0,30 | … | … |
-| T = 0,70 | … | … |
-| T = 2 | … | … |
+| Réglage                     | Succès / tentatives (total des 3 graines) | Taux |
+| ---------------------------- | ------------------------------------------ | ---- |
+| Uniforme                     | …                                         | …   |
+| Glouton par densité (T = 0) | …                                         | …   |
+| T = 0,05                     | …                                         | …   |
+| T = 0,15                     | …                                         | …   |
+| T = 0,30                     | …                                         | …   |
+| T = 0,70                     | …                                         | …   |
+| T = 2                        | …                                         | …   |
 
 ### Question 8 — courbe et analyse
 
@@ -215,8 +223,8 @@ Cochez une case :
 ### Outils utilisés
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
-|---|---|---|---|
-| … | … | … | … |
+| ------ | ------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
+| …     | …                              | …                                                                    | …                                                   |
 
 ### Principales invites (prompts)
 
@@ -228,8 +236,8 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 ### Ce que nous avons fait des réponses
 
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
-|---|---|---|---|
-| … | … | … | … |
+| ------ | --------------- | ---------------------------- | ------------------ |
+| …     | …              | …                           | …                 |
 
 ### Comment nous avons vérifié
 
@@ -242,10 +250,10 @@ Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une
 ## 8. Répartition du travail
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
-|---|---|
-| … | … |
-| … | … |
-| … | … |
+| ------ | -------------------------------------------------------- |
+| …     | …                                                       |
+| …     | …                                                       |
+| …     | …                                                       |
 
 ---
 
@@ -260,7 +268,7 @@ Personnes consultées hors du groupe, sites, documentation, livres :
 Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, que la section 7 est complète et que chacun de nous peut expliquer tout le code rendu.
 
 | Membre | Date |
-|---|---|
-| … | … |
-| … | … |
-| … | … |
+| ------ | ---- |
+| …     | …   |
+| …     | …   |
+| …     | …   |
