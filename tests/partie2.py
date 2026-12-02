@@ -5,13 +5,13 @@ import math
 import random
 from sac_a_dos import tentative, valider
 
-# Instances copiées depuis les JSON, format [poids, valeur].
-COURS_3 = {"objets": [[4, 7], [3, 5], [3, 5]], "K": 6, "V": 10}
-QUALITE_6 = {"objets": [[9, 19], [2, 5], [2, 5], [2, 5], [2, 5], [2, 5]],
+#Instances
+cours_3 = {"objets": [[4, 7], [3, 5], [3, 5]], "K": 6, "V": 10}
+qualite_6 = {"objets": [[9, 19], [2, 5], [2, 5], [2, 5], [2, 5], [2, 5]],
              "K": 10, "V": 25}
 
 
-# ---------- Qualités ----------
+#La finction Qualités
 def qualites(objets, critere):
     if critere == "valeur":
         return [v for (w, v) in objets]
@@ -21,14 +21,13 @@ def qualites(objets, critere):
 
 
 def normaliser_minmax(q):
-    """Ramène les scores dans [0, 1] ; tous égaux -> 1 pour tous."""
     mn, mx = min(q), max(q)
     if mx == mn:
         return [1.0] * len(q)
     return [(x - mn) / (mx - mn) for x in q]
 
 
-# ---------- Softmax ----------
+#algo Softmax
 def probas_softmax(scores, T):
     """P_i = exp((q_i - m)/T) / somme, avec m = max des scores."""
     m = max(scores)
@@ -37,29 +36,27 @@ def probas_softmax(scores, T):
     return [x / S for x in a]
 
 
-# ---------- Choix (glouton T = 0, softmax T > 0) ----------
+#Choix glouton T = 0 et softmax T > 0
+#candidats = indices admissibles et q = scores de tous les objets
 def choisir_pondere(candidats, q, T, rng):
-    """candidats : indices admissibles ; q : scores de tous les objets."""
     if not candidats:
         return None
     if T == 0:
-        # Glouton : uniforme parmi les candidats de score maximal.
         m = max(q[j] for j in candidats)
         meilleurs = [j for j in candidats if q[j] == m]
         return meilleurs[int(rng.random() * len(meilleurs))]
     P = probas_softmax([q[j] for j in candidats], T)
-    u = rng.random()                 # un seul tirage par choix
+    u = rng.random()                
     cumul = 0.0
     for j, p in zip(candidats, P):
         cumul += p
-        if cumul > u:                # strictement supérieur
+        if cumul > u:            
             return j
-    return candidats[-1]             # filet de sécurité (arrondis)
+    return candidats[-1]
 
 
-# ---------- Tentative pondérée ----------
+#Tentative pondérée
 def tentative_ponderee(objets, K, V, q, T, rng):
-    """Comme tentative (partie 1), mais avec choisir_pondere."""
     n = len(objets)
     pris = []
     poids = valeur = 0
@@ -76,7 +73,7 @@ def tentative_ponderee(objets, K, V, q, T, rng):
         valeur += objets[j][1]
 
 
-# ---------- Mesure du taux de succès ----------
+#Mesure du taux de succès
 def taux(inst, q=None, T=0, graines=(101, 202, 303), essais=300):
     """q=None -> tentative uniforme de la partie 1 ; sinon pondérée."""
     objets, K, V = inst["objets"], inst["K"], inst["V"]
@@ -95,9 +92,9 @@ def taux(inst, q=None, T=0, graines=(101, 202, 303), essais=300):
 
 if __name__ == "__main__":
     # Question 5 : cours_3, densités brutes, T = 0,10
-    dens = qualites(COURS_3["objets"], "densite")
+    dens = qualites(cours_3["objets"], "densite")
     P = probas_softmax(dens, 0.10)
-    print("Q5 P(A,B,C) =", [round(p, 4) for p in P], "somme =", round(sum(P), 6))
+    print("Q5 P(A,B,C) =", [round(p, 4) for p in P], "   somme =", round(sum(P), 6))
     u, cumul = 0.60, 0.0
     for nom, p in zip("ABC", P):
         cumul += p
@@ -105,7 +102,7 @@ if __name__ == "__main__":
             print("Q5 u = 0,60 ->", nom)
             break
 
-    # Question 6a : fréquences observées vs probabilités
+    # Question 6a : fréquences observées contre probabilités
     rng = random.Random(101)
     N = 100_000
     comptes = [0, 0, 0]
@@ -114,8 +111,8 @@ if __name__ == "__main__":
     print("Q6a fréquences =", [round(c / N, 4) for c in comptes])
 
     # Question 6b : qualite_6
-    q_val = qualites(QUALITE_6["objets"], "valeur")
-    q_den = qualites(QUALITE_6["objets"], "densite")
-    print("Q6b uniforme        :", taux(QUALITE_6))
-    print("Q6b glouton valeur  :", taux(QUALITE_6, q_val, 0))
-    print("Q6b glouton densité :", taux(QUALITE_6, q_den, 0))
+    q_val = qualites(qualite_6["objets"], "valeur")
+    q_den = qualites(qualite_6["objets"], "densite")
+    print("Q6b uniforme        :", taux(qualite_6))
+    print("Q6b glouton valeur  :", taux(qualite_6, q_val, 0))
+    print("Q6b glouton densité :", taux(qualite_6, q_den, 0))
