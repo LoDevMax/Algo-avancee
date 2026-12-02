@@ -1,5 +1,6 @@
 """Fonctions de base pour le problème du sac à dos 0–1."""
-
+import json
+from pathlib import Path
 
 def valider(objets, K, V, indices):
     """Vérifie si les objets choisis respectent la capacité et la cible."""
@@ -63,3 +64,47 @@ def solveur_budget(objets, K, V, budget, rng):
         if temoin is not None:
             return "OUI", temoin, essai
     return "INCONNU", None, budget
+
+
+
+#================== PART-3 =====================
+
+
+# charger une instance
+def charger_instance(chemin):
+    with open(chemin, "r", encoding="utf-8") as fichier:
+        instance = json.load(fichier)
+    return instance
+
+
+
+def calculer_scores_densite(objets):
+
+    densites = []
+
+    # Calculer la densité de chaque objet
+    for poids, valeur in objets:
+        densite = valeur / poids
+        densites.append(densite)
+
+    minimum = min(densites)
+    maximum = max(densites)
+
+    scores = []
+
+    # Normaliser les densités
+    for densite in densites:
+
+        if maximum == minimum:
+            score = 1
+
+        else:
+            score = (densite - minimum) / (maximum - minimum)
+
+        scores.append(score)
+
+    return scores
+
+
+
+
