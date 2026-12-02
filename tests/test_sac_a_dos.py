@@ -1,6 +1,7 @@
 import random
 import unittest
-
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from sac_a_dos import choisir, solveur_budget, tentative, valider
 
 
