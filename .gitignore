@@ -1,0 +1,12 @@
+﻿# Fichiers temporaires Python
+__pycache__/
+*.py[cod]
+
+# Documents de référence à conserver localement
+Enonce_ISPM_SacADos.pdf
+ISPM · Algorithmique · Sac à dos 0–1 (1).pptx
+np-cours1-polycopie.pdf
+np-cours1-slides.pdf
+
+# Présentations de cours
+*.pptx

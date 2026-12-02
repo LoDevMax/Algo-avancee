@@ -1,0 +1,7 @@
+instance,graine,budget,reponse,temoin,tentatives_utilisees
+cours_3,101,100,OUI,2 1,1
+cours_3,202,100,OUI,1 2,1
+cours_3,303,100,OUI,2 1,3
+impossible_3,101,100,INCONNU,,100
+impossible_3,202,100,INCONNU,,100
+impossible_3,303,100,INCONNU,,100
