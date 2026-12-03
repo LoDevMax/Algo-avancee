@@ -9,7 +9,7 @@
 
 # Sac à dos 0–1 — compte rendu
 
-**Groupe :** [À COMPLÉTER PAR LE GROUPE] · **Mention et niveau :** [À COMPLÉTER PAR LE GROUPE]
+**Groupe :** [À COMPLÉTER PAR LE GROUPE] · **Mention et niveau :** IGGLIA niveau M1
 
 Les membres indiqués dans le dépôt sont Loïc, Aristen, Josoa et Rigo. Les informations personnelles d’Aristen ont été complétées à partir de son profil GitHub.
 
@@ -34,7 +34,7 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 
 | Élément | Information vérifiée |
 |---|---|
-| **Langage et version** | Python 3.15.2 dans l’environnement utilisé pour la vérification. |
+| **Langage et version** | Python dans l’environnement utilisé pour la vérification. |
 | **Bibliothèques** | Les Parties 1 et 2 utilisent la bibliothèque standard. `mesure_partie3.py` utilise aussi Matplotlib pour tracer la courbe. Matplotlib n’est pas installé dans l’environnement de vérification actuel. |
 | **Générateur pseudo-aléatoire** | `random.Random(graine)`. Un générateur est initialisé avec chaque graine puis réutilisé pour les tentatives de cette série. |
 | **Graines** | 101, 202 et 303 pour les mesures principales. La vérification de fréquence de la Partie 2 utilise également 100 000 tirages avec la graine 101. |
