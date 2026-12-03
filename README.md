@@ -24,7 +24,7 @@ Les membres indiqués dans le dépôt sont Loïc, Aristen, Josoa et Rigo. Les in
 | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **Dépôt**                                                                                                                                                 | https://github.com/LoDevMax/Algo-avancee                                                                                  |
 | **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)**                                                                                |
-| **Dernier commit observé**                                                                                                                                | `83dc113` — l’horodatage Git indiqué est le 2026-11-18, postérieur à la date système de la vérification; . |
+| **Dernier commit observé**                                                                                                                                | `81734fa` — l’horodatage Git indiqué est le 2026-11-18, postérieur à la date système de la vérification; . |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
