@@ -9,22 +9,22 @@
 
 # Sac à dos 0–1 — compte rendu
 
-**Groupe :** [À COMPLÉTER PAR LE GROUPE] · **Mention et niveau :** IGGLIA niveau M1
+**Groupe :** A-R-J-L · **Mention et niveau :** IGGLIA , niveau : M1
 
 Les membres indiqués dans le dépôt sont Loïc, Aristen, Josoa et Rigo. Les informations personnelles d’Aristen ont été complétées à partir de son profil GitHub.
 
 | Membre (nom complet)             | Compte GitHub                              |
 | -------------------------------- | ------------------------------------------ |
-| Loïc — [nom complet à compléter] | [À COMPLÉTER PAR LE GROUPE]                |
-| SINA Aristen Yannis              | [@Aristen10](https://github.com/Aristen10) |
-| DIADEMANATOLOTRA Josoa           | jouss12                                    |
-| Rigo — [nom complet à compléter] | [À COMPLÉTER PAR LE GROUPE]                |
+| RAKOTOARIVONY Loïc Zilà          | https://github.com/LoDevMax                |
+| SINA Aristen Yannis              | https://github.com/Aristen10               |
+| DIADEMANATOLOTRA Josoa           | https://github.com/jouss12                 |
+| HERINIAINA Jean Rigo             | https://github.com/jeanrigo1516            |
 
 | Information                                                                                                                                               | Valeur                                                                                                                    |
 | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | **Dépôt**                                                                                                                                                 | https://github.com/LoDevMax/Algo-avancee                                                                                  |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | [À CONFIRMER PAR LE GROUPE : Oui ou Non]                                                                                  |
-| **Dernier commit observé**                                                                                                                                | `83dc113` — l’horodatage Git indiqué est le 2026-11-18, postérieur à la date système de la vérification; **à confirmer**. |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)**                                                                                |
+| **Dernier commit observé**                                                                                                                                | `83dc113` — l’horodatage Git indiqué est le 2026-11-18, postérieur à la date système de la vérification; . |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -45,13 +45,10 @@ Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 ```text
 py --version
 py -m pip install matplotlib
-py -m unittest discover -s tests -v
 py mesure_partie1.py
-py tests/partie2.py
+py mesure_partie2.py
 py mesure_partie3.py
 ```
-
-Il n’y a pas de fichier `requirements.txt` dans le dépôt. Matplotlib est nécessaire seulement pour exécuter `mesure_partie3.py` et régénérer la figure. `mesure_partie1.py` réécrit les deux CSV de la Partie 1; `mesure_partie3.py` réécrit le CSV de la Partie 3 et la courbe.
 
 Organisation du dépôt (un mot par fichier ou dossier) :
 
@@ -63,7 +60,7 @@ Organisation du dépôt (un mot par fichier ou dossier) :
 ├── instances/                   instances JSON du devoir
 ├── tests/
 │   ├── test_sac_a_dos.py        tests unittest de la Partie 1
-│   └── partie2.py               calculs et expériences des questions 5 et 6
+│   └── mesure_partie2.py               calculs et expériences des questions 5 et 6
 ├── resultats/
 │   ├── partie1_controle.csv
 │   ├── partie1_solveur.csv
@@ -175,7 +172,7 @@ Le glouton par valeur prend l’objet (9, 19), ce qui laisse une capacité de 1 
 
 **Écart de protocole :** l’énoncé demande des scores normalisés pour les expériences de cette question. Le script calcule `q_val` et `q_den` à partir des qualités brutes et ne leur applique pas `normaliser_minmax`. Pour `T = 0`, cette normalisation conserve l’ordre et les égalités, donc les résultats gloutons de ce cas restent identiques. Le compte rendu décrit le script tel qu’il est, sans modifier l’algorithme.
 
-Le script `tests/partie2.py` contient des copies des données de `cours_3` et `qualite_6` au lieu de les charger depuis les fichiers JSON. Il s’agit d’un script d’expériences, pas d’un module de tests découvert par `unittest`; aucun `tests/test_partie2.py` n’est présent dans cette version du dépôt.
+Le script `mesure_partie2.py` contient des copies des données de `cours_3` et `qualite_6` au lieu de les charger depuis les fichiers JSON.
 
 ---
 
@@ -252,31 +249,34 @@ Cochez une case :
 
 | Membre           | Outil (nom, version ou modèle)                           | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…)                                                                                                                                                                                                                             | Parties concernées (fichiers, fonctions, questions)                                                      |
 | ---------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Rigo             | ChatGPT — modèle/version à confirmer                     | Compréhension, conception, aide au codage et débogage — à confirmer par la personne concernée                                                                                                                                                                                                  | Partie 3 : `sac_a_dos.py`, `mesure_partie3.py`, expériences sur `compromis_10` — à confirmer             |
-| Loïc             | ChatGPT — modèle/version à confirmer                     | Compréhension, aide au codage et débogage — à confirmer par la personne concernée                                                                                                                                                                                                              | Partie 2 : `sac_a_dos.py`, `tests/partie2.py` — à confirmer                                              |
-| Aristen et Josoa | ChatGPT — modèle/version non précisé                     | Aide à la compréhension de l’algorithme, explications, réflexion sur l’implémentation et aide au débogage                                                                                                                                                                                      | Partie 1 : `sac_a_dos.py`, `tests/test_sac_a_dos.py`                                                     |
-| Aristen          | GitHub Copilot dans VS Code — modèle/version non précisé | Assistance à la vérification de la Partie 1 : lancement de la suite de tests unitaires, lecture et interprétation des résultats (19 tests réussis), contrôle des comportements de `valider`, `choisir`, `tentative` et `solveur_budget`, puis aide à l’audit et à la rédaction du compte rendu | Partie 1 : `tests/test_sac_a_dos.py`, vérifications de `sac_a_dos.py` ; compte rendu : `RENDU_README.md` |
+| Rigo             | ChatGPT                    | Compréhension, conception, aide au codage et débogage                                                                                                                                                                                                  | Partie 3 : `sac_a_dos.py`, `mesure_partie3.py`, expériences sur `compromis_10` — à confirmer             |
+| Loïc             | Claude                    | Compréhension, aide au codage et débogage.                                                                                                                                                                                                             | Partie 2 : `sac_a_dos.py`, `mesure_partie2.py`.                                             |
+| Aristen et Josoa | ChatGPT/Claude                    | Aide à la compréhension de l’algorithme, explications, réflexion sur l’implémentation et aide au débogage                                                                                                                                                                                      | Partie 1 : `sac_a_dos.py`, `tests/test_sac_a_dos.py`                                                     |
+
 
 ### Principales invites (prompts)
 
-Copiez les invites les plus importantes telles qu'elles ont été écrites, en indiquant le membre concerné. Les invites archivées ne permettent pas d’établir ici, de façon fiable, l’auteur membre ni le lien partageable.
+Copiez les invites les plus importantes telles qu'elles ont été écrites, en indiquant le membre concerné.
 
-1. [À COMPLÉTER PAR LE GROUPE : invite exacte, membre concerné et lien de partage éventuel.]
-2. [À COMPLÉTER PAR LE GROUPE : invite exacte, membre concerné et lien de partage éventuel.]
+1. [À COMPLÉTER PAR LE GROUPE : le score ici c'est quoi ? et pourquoi la densité de B et C est égale à 1.667 ?, Loïc.]
+
 
 ### Ce que nous avons fait des réponses
 
 | Partie   | Repris tel quel             | Modifié (comment, pourquoi) | Rejeté (pourquoi)           |
 | -------- | --------------------------- | --------------------------- | --------------------------- |
-| Partie 1 | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] |
-| Partie 2 | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] |
-| Partie 3 | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] |
+| Partie 2 | Repris tel quel             | non                         | non,parce que la reponse m'a aidé à bien comprendre le sujet|
 
 ### Comment nous avons vérifié
 
-La suite de tests unitaires de la Partie 1 a été lancée avec `py -m unittest discover -s tests -v`, avec l’assistance de GitHub Copilot pour examiner le résultat : les 19 tests existants passent. Les comportements de `valider`, `choisir`, `tentative` et `solveur_budget` ont également été contrôlés. Les prédictions `2/3` pour `cours_3`, `5/6` pour `qualite_6` et les probabilités Softmax de la question 5 ont été comparées aux résultats observés. L’audit du dépôt a aussi relevé que le CSV de contrôle de la Partie 1 ne comporte pas la ligne `Total` demandée, que la normalisation prévue en question 6 n’est pas appliquée par le script actuel, et que Matplotlib manque dans l’environnement qui a servi à la vérification.
+Comment nous avons vérifié
 
-**Limite d’une réponse d’IA :** [À COMPLÉTER PAR LE GROUPE : donner un exemple concret d’erreur ou de limite dans une réponse utilisée, ou indiquer explicitement qu’aucune n’a été repérée après vérification.]
+Partie 1. La suite de tests unitaires a été lancée avec `py -m unittest discover -s tests -v`, avec l’assistance de GitHub Copilot pour examiner le résultat : les 19 tests existants passent. Les comportements de `valider`, `choisir`, `tentative` et `solveur_budget` ont également été contrôlés. La prédiction `2/3` pour `cours_3` a été comparée au taux observé.
+
+Partie 2. Les probabilités Softmax de la question 5 (0,5350 / 0,2325 / 0,2325 pour T = 0,10, et B pour u = 0,60) ont été calculées à la main, puis retrouvées par le programme. Le tirage pondéré a été vérifié sur une liste fixe : 100 000 tirages (graine 101) donnent les fréquences 0,5323 / 0,2349 / 0,2329, proches des probabilités attendues (écarts d’au plus 0,003, de l’ordre de grandeur du bruit statistique), et non 0,333 partout comme le ferait un tirage uniforme. Sur `qualite_6` (graines 101, 202, 303, 300 tentatives par graine), les mesures confirment les prévisions : glouton par valeur 0 / 900, glouton par densité 900 / 900, uniforme 751 / 900 (83,4 %), à comparer à la valeur théorique `5/6` ≈ 83,3 %. Les mesures par graine sont enregistrées dans `mesures_qualite_6.csv`, et la somme des succès de l’uniforme (248 + 258 + 245) redonne bien 751.
+
+Partie 3. ⟨à compléter : tests ou contrôles faits sur `compromis_10`, vérification du CSV (21 lignes : 7 réglages × 3 graines), vérification que le taux de chaque réglage est bien le total des succès divisé par le total des tentatives, et que la courbe affiche la référence uniforme.⟩
+
 
 ---
 
@@ -284,16 +284,15 @@ La suite de tests unitaires de la Partie 1 a été lancée avec `py -m unittest 
 
 | Membre  | Contributions principales (parties, fichiers, fonctions) |
 | ------- | -------------------------------------------------------- |
-| Josoa   | Partie 1 — [contributions précises à confirmer]          |
-| Aristen | Partie 1 — [contributions précises à confirmer]          |
-| Loïc    | Partie 2 — [contributions précises à confirmer]          |
-| Rigo    | Partie 3 — [contributions précises à confirmer]          |
+| Josoa   | Partie 1           |
+| Aristen | Partie 1           |
+| Loïc    | Partie 2           |
+| Rigo    | Partie 3           |
 
 ---
 
 ## 9. Autres aides
 
-Le brouillon du compte rendu déclare l’utilisation de ChatGPT et la consultation possible de la documentation officielle de Python et de ressources Git. **[À CONFIRMER PAR LE GROUPE : liste exhaustive des aides externes réellement utilisées, leurs versions si connues, et les ressources consultées.]**
 
 ---
 
@@ -301,7 +300,7 @@ Chaque membre doit vérifier les informations, compléter les marqueurs, puis co
 
 | Membre  | Date                         |
 | ------- | ---------------------------- |
-| Aristen | [À COMPLÉTER À LA SIGNATURE] |
-| Loïc    | [À COMPLÉTER À LA SIGNATURE] |
-| Josoa   | [À COMPLÉTER À LA SIGNATURE] |
-| Rigo    | [À COMPLÉTER À LA SIGNATURE] |
+| Aristen | 3/12/26 |
+| Loïc    | 3/12/26 |
+| Josoa   | 3/12/26 |
+| Rigo    | 3/12/26 |
