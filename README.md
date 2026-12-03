@@ -13,18 +13,18 @@
 
 Les membres indiqués dans le dépôt sont Loïc, Aristen, Josoa et Rigo. Les informations personnelles d’Aristen ont été complétées à partir de son profil GitHub.
 
-| Membre (nom complet) | Compte GitHub |
-|---|---|
-| Loïc — [nom complet à compléter] | [À COMPLÉTER PAR LE GROUPE] |
-| SINA Aristen Yannis | [@Aristen10](https://github.com/Aristen10) |
-| Josoa — [nom complet à compléter] | [À COMPLÉTER PAR LE GROUPE] |
-| Rigo — [nom complet à compléter] | [À COMPLÉTER PAR LE GROUPE] |
+| Membre (nom complet)             | Compte GitHub                              |
+| -------------------------------- | ------------------------------------------ |
+| Loïc — [nom complet à compléter] | [À COMPLÉTER PAR LE GROUPE]                |
+| SINA Aristen Yannis              | [@Aristen10](https://github.com/Aristen10) |
+| DIADEMANATOLOTRA Josoa           | jouss12                                    |
+| Rigo — [nom complet à compléter] | [À COMPLÉTER PAR LE GROUPE]                |
 
-| Information | Valeur |
-|---|---|
-| **Dépôt** | https://github.com/LoDevMax/Algo-avancee |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | [À CONFIRMER PAR LE GROUPE : Oui ou Non] |
-| **Dernier commit observé** | `83dc113` — l’horodatage Git indiqué est le 2026-11-18, postérieur à la date système de la vérification; **à confirmer**. |
+| Information                                                                                                                                               | Valeur                                                                                                                    |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Dépôt**                                                                                                                                                 | https://github.com/LoDevMax/Algo-avancee                                                                                  |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | [À CONFIRMER PAR LE GROUPE : Oui ou Non]                                                                                  |
+| **Dernier commit observé**                                                                                                                                | `83dc113` — l’horodatage Git indiqué est le 2026-11-18, postérieur à la date système de la vérification; **à confirmer**. |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -32,13 +32,13 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 
 ## 0. Reproduire nos résultats
 
-| Élément | Information vérifiée |
-|---|---|
-| **Langage et version** | Python dans l’environnement utilisé pour la vérification. |
-| **Bibliothèques** | Les Parties 1 et 2 utilisent la bibliothèque standard. `mesure_partie3.py` utilise aussi Matplotlib pour tracer la courbe. Matplotlib n’est pas installé dans l’environnement de vérification actuel. |
-| **Générateur pseudo-aléatoire** | `random.Random(graine)`. Un générateur est initialisé avec chaque graine puis réutilisé pour les tentatives de cette série. |
-| **Graines** | 101, 202 et 303 pour les mesures principales. La vérification de fréquence de la Partie 2 utilise également 100 000 tirages avec la graine 101. |
-| **Tentatives par graine et réglage** | 300 pour les expériences des Parties 1, 2 et 3; 100 000 tirages pour la vérification de la liste fixe de la Partie 2. |
+| Élément                              | Information vérifiée                                                                                                                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Langage et version**               | Python dans l’environnement utilisé pour la vérification.                                                                                                                                             |
+| **Bibliothèques**                    | Les Parties 1 et 2 utilisent la bibliothèque standard. `mesure_partie3.py` utilise aussi Matplotlib pour tracer la courbe. Matplotlib n’est pas installé dans l’environnement de vérification actuel. |
+| **Générateur pseudo-aléatoire**      | `random.Random(graine)`. Un générateur est initialisé avec chaque graine puis réutilisé pour les tentatives de cette série.                                                                           |
+| **Graines**                          | 101, 202 et 303 pour les mesures principales. La vérification de fréquence de la Partie 2 utilise également 100 000 tirages avec la graine 101.                                                       |
+| **Tentatives par graine et réglage** | 300 pour les expériences des Parties 1, 2 et 3; 100 000 tirages pour la vérification de la liste fixe de la Partie 2.                                                                                 |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
@@ -76,12 +76,12 @@ Organisation du dépôt (un mot par fichier ou dossier) :
 
 Sens des colonnes et volume des données :
 
-| Fichier | Colonnes et sens | Données |
-|---|---|---|
-| `partie1_controle.csv` | `instance`, `politique`, `graine`, `tentatives`, `succes`, `taux` (taux sous forme de fraction) | 3 lignes, une par graine. Le total présenté ci-dessous est calculé à partir de ces lignes; le CSV ne contient pas la ligne `Total` supplémentaire demandée par le sujet. |
-| `partie1_solveur.csv` | `instance`, `graine`, `budget`, `reponse`, `temoin`, `tentatives_utilisees` | 6 lignes : 2 instances × 3 graines. |
-| `mesures_qualite_6_partie_2.csv` | `instance`, `reglage`, `graine`, `tentatives`, `succes`, `taux` (taux sous forme de fraction) | 9 lignes : 3 réglages × 3 graines. |
-| `partie3_compromis10.csv` | `strategie`, `temperature`, `graine`, `tentatives`, `succes`, `taux_succes` (pourcentage) | 21 lignes : 7 réglages × 3 graines. |
+| Fichier                          | Colonnes et sens                                                                                | Données                                                                                                                                                                  |
+| -------------------------------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `partie1_controle.csv`           | `instance`, `politique`, `graine`, `tentatives`, `succes`, `taux` (taux sous forme de fraction) | 3 lignes, une par graine. Le total présenté ci-dessous est calculé à partir de ces lignes; le CSV ne contient pas la ligne `Total` supplémentaire demandée par le sujet. |
+| `partie1_solveur.csv`            | `instance`, `graine`, `budget`, `reponse`, `temoin`, `tentatives_utilisees`                     | 6 lignes : 2 instances × 3 graines.                                                                                                                                      |
+| `mesures_qualite_6_partie_2.csv` | `instance`, `reglage`, `graine`, `tentatives`, `succes`, `taux` (taux sous forme de fraction)   | 9 lignes : 3 réglages × 3 graines.                                                                                                                                       |
+| `partie3_compromis10.csv`        | `strategie`, `temperature`, `graine`, `tentatives`, `succes`, `taux_succes` (pourcentage)       | 21 lignes : 7 réglages × 3 graines.                                                                                                                                      |
 
 ---
 
@@ -89,11 +89,11 @@ Sens des colonnes et volume des données :
 
 ### Question 1 — à la main, sur `cours_3` (K = 6, V = 10)
 
-| Décision x | Ensemble | Poids emporté Σ wᵢxᵢ | Valeur emportée Σ vᵢxᵢ | Verdict du validateur (et raison) |
-|---|---|---|---|---|
-| (1, 1, 0) | {A, B} | 7 | 12 | Refusé : le poids 7 dépasse la capacité 6. |
-| (1, 0, 0) | {A} | 4 | 7 | Refusé : la valeur 7 est inférieure à la cible 10. |
-| (0, 1, 1) | {B, C} | 6 | 10 | Accepté : le poids respecte la capacité et la valeur atteint la cible. |
+| Décision x | Ensemble | Poids emporté Σ wᵢxᵢ | Valeur emportée Σ vᵢxᵢ | Verdict du validateur (et raison)                                      |
+| ---------- | -------- | -------------------- | ---------------------- | ---------------------------------------------------------------------- |
+| (1, 1, 0)  | {A, B}   | 7                    | 12                     | Refusé : le poids 7 dépasse la capacité 6.                             |
+| (1, 0, 0)  | {A}      | 4                    | 7                      | Refusé : la valeur 7 est inférieure à la cible 10.                     |
+| (0, 1, 1)  | {B, C}   | 6                    | 10                     | Accepté : le poids respecte la capacité et la valeur atteint la cible. |
 
 **Prédiction** de la probabilité de succès d'une tentative uniforme, avec le raisonnement :
 
@@ -109,12 +109,12 @@ Les 19 tests de `tests/test_sac_a_dos.py` couvrent les indices valides et invali
 
 ### Contrôle uniforme et solveur à budget
 
-| Graine | Succès / tentatives | Taux observé |
-|---:|---:|---:|
-| 101 | 196 / 300 | 65,33 % |
-| 202 | 198 / 300 | 66,00 % |
-| 303 | 201 / 300 | 67,00 % |
-| **Total calculé** | **595 / 900** | **66,11 %** |
+|            Graine | Succès / tentatives | Taux observé |
+| ----------------: | ------------------: | -----------: |
+|               101 |           196 / 300 |      65,33 % |
+|               202 |           198 / 300 |      66,00 % |
+|               303 |           201 / 300 |      67,00 % |
+| **Total calculé** |       **595 / 900** |  **66,11 %** |
 
 Ce résultat est proche de la prédiction `2/3 ≈ 66,67 %`. Le CSV `partie1_controle.csv` contient les trois lignes par graine, mais pas la ligne `Total` supplémentaire demandée dans l’énoncé; le total ci-dessus est recalculé à partir de ces lignes.
 
@@ -139,11 +139,11 @@ Pour `T > 0` (Softmax), nous calculons `m = max(qᵢ)`, puis `aᵢ = exp((qᵢ �
 
 ### Question 5 — calcul à la main (`cours_3`, densités brutes, T = 0,10)
 
-| Objet | Densité qᵢ | aᵢ | Pᵢ | Cumul |
-|---|---:|---:|---:|---:|
-| A | 7/4 = 1,75 | 1,0000 | 0,5350 | 0,5350 |
-| B | 5/3 ≈ 1,6667 | 0,4346 | 0,2325 | 0,7675 |
-| C | 5/3 ≈ 1,6667 | 0,4346 | 0,2325 | 1,0000 |
+| Objet |   Densité qᵢ |     aᵢ |     Pᵢ |  Cumul |
+| ----- | -----------: | -----: | -----: | -----: |
+| A     |   7/4 = 1,75 | 1,0000 | 0,5350 | 0,5350 |
+| B     | 5/3 ≈ 1,6667 | 0,4346 | 0,2325 | 0,7675 |
+| C     | 5/3 ≈ 1,6667 | 0,4346 | 0,2325 | 1,0000 |
 
 La somme vaut 1 à l’arrondi près. Pour `u = 0,60`, le cumul après A (`0,5350`) ne dépasse pas `u`; après B (`0,7675`), il le dépasse. L’objet tiré est donc B.
 
@@ -154,21 +154,20 @@ Vérification du tirage pondéré sur une liste fixe (nombre de tirages, fréque
 100 000 tirages sur [A, B, C], T = 0,10, graine 101.
 
 | Objet | Probabilité attendue | Fréquence observée |
-|---|---:|---:|
-| A     | 0,5350               | 0,5323             |
-| B     | 0,2325               | 0,2349             |
-| C     | 0,2325               | 0,2329             |
-
+| ----- | -------------------: | -----------------: |
+| A     |               0,5350 |             0,5323 |
+| B     |               0,2325 |             0,2349 |
+| C     |               0,2325 |             0,2329 |
 
 Mesures sur `qualite_6` (le script actuel utilise les scores bruts pour `T = 0`) :
 
 Graines 101, 202, 303 ; 300 tentatives par graine, soit 900 tentatives par politique.
 
-| Politique | Succès / tentatives | Taux observé |
-|---|---:|---:|
-| Uniforme | 751 / 900 | 83,44 % |
-| Glouton par valeur | 0 / 900 | 0 % |
-| Glouton par densité | 900 / 900 | 100 % |
+| Politique           | Succès / tentatives | Taux observé |
+| ------------------- | ------------------: | -----------: |
+| Uniforme            |           751 / 900 |      83,44 % |
+| Glouton par valeur  |             0 / 900 |          0 % |
+| Glouton par densité |           900 / 900 |        100 % |
 
 Les gloutons se sont-ils comportés comme prévu ? Comparaison des deux qualités :
 
@@ -188,15 +187,15 @@ Le CSV montre que le choix glouton ne trouve aucune solution (0/900), tandis que
 
 ### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
-| Réglage | Succès / tentatives (total des 3 graines) | Taux |
-|---|---|---|
-| Uniforme | 19 / 900 | 2,11 % |
-| Glouton par densité (T = 0) | 0 / 900 | 0 % |
-| T = 0,05 | 341 / 900 | 37,89 % |
-| T = 0,15 | 503 / 900 | 55,89 % |
-| T = 0,30 | 390 / 900 | 43,33 % |
-| T = 0,70 | 121 / 900 | 13,44 % |
-| T = 2 | 42 / 900 | 4,67 % |
+| Réglage                     | Succès / tentatives (total des 3 graines) | Taux    |
+| --------------------------- | ----------------------------------------- | ------- |
+| Uniforme                    | 19 / 900                                  | 2,11 %  |
+| Glouton par densité (T = 0) | 0 / 900                                   | 0 %     |
+| T = 0,05                    | 341 / 900                                 | 37,89 % |
+| T = 0,15                    | 503 / 900                                 | 55,89 % |
+| T = 0,30                    | 390 / 900                                 | 43,33 % |
+| T = 0,70                    | 121 / 900                                 | 13,44 % |
+| T = 2                       | 42 / 900                                  | 4,67 %  |
 
 ### Question 8 — courbe et analyse
 
@@ -209,7 +208,6 @@ Le CSV montre que le choix glouton ne trouve aucune solution (0/900), tandis que
 Après chaque sélection, `tentative_partie3` recalcule les objets admissibles selon la capacité restante; le deuxième tirage dépend donc du premier. Les mesures montrent que `T = 0,15` donne ici le meilleur compromis observé entre préférence pour les meilleurs scores et exploration, alors que les taux baissent pour les températures testées au-dessus de 0,15. **[À COMPLÉTER PAR LE GROUPE après vérification de `compromis_10.json` : donner un exemple de premier choix, la capacité restante et les objets admissibles au tirage suivant.]**
 
 La courbe et le CSV existaient déjà et leurs valeurs concordent. La génération n’a pas été relancée dans l’environnement de vérification, où Matplotlib est absent. Après installation de Matplotlib, `py mesure_partie3.py` régénère les deux fichiers.
-
 
 ## 4. Approfondissement (facultatif)
 
@@ -239,7 +237,6 @@ Les résultats montrent qu'un tirage favorisant les objets ayant les meilleurs s
 
 Cependant, le meilleur réglage dépend de l'instance étudiée. La température 0,15 est le meilleur réglage parmi ceux testés sur `compromis_10`, et non une valeur optimale universelle.
 
-
 ---
 
 ## 7. Transparence sur l'usage de l'IA
@@ -253,13 +250,12 @@ Cochez une case :
 
 ### Outils utilisés
 
-| Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
-|---|---|---|---|
-| Rigo | ChatGPT — modèle/version à confirmer | Compréhension, conception, aide au codage et débogage — à confirmer par la personne concernée | Partie 3 : `sac_a_dos.py`, `mesure_partie3.py`, expériences sur `compromis_10` — à confirmer |
-| Loïc | ChatGPT — modèle/version à confirmer | Compréhension, aide au codage et débogage — à confirmer par la personne concernée | Partie 2 : `sac_a_dos.py`, `tests/partie2.py` — à confirmer |
-| Aristen et Josoa | ChatGPT — modèle/version non précisé | Aide à la compréhension de l’algorithme, explications, réflexion sur l’implémentation et aide au débogage | Partie 1 : `sac_a_dos.py`, `tests/test_sac_a_dos.py` |
-| Aristen | GitHub Copilot dans VS Code — modèle/version non précisé | Assistance à la vérification de la Partie 1 : lancement de la suite de tests unitaires, lecture et interprétation des résultats (19 tests réussis), contrôle des comportements de `valider`, `choisir`, `tentative` et `solveur_budget`, puis aide à l’audit et à la rédaction du compte rendu | Partie 1 : `tests/test_sac_a_dos.py`, vérifications de `sac_a_dos.py` ; compte rendu : `RENDU_README.md` |
-
+| Membre           | Outil (nom, version ou modèle)                           | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…)                                                                                                                                                                                                                             | Parties concernées (fichiers, fonctions, questions)                                                      |
+| ---------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Rigo             | ChatGPT — modèle/version à confirmer                     | Compréhension, conception, aide au codage et débogage — à confirmer par la personne concernée                                                                                                                                                                                                  | Partie 3 : `sac_a_dos.py`, `mesure_partie3.py`, expériences sur `compromis_10` — à confirmer             |
+| Loïc             | ChatGPT — modèle/version à confirmer                     | Compréhension, aide au codage et débogage — à confirmer par la personne concernée                                                                                                                                                                                                              | Partie 2 : `sac_a_dos.py`, `tests/partie2.py` — à confirmer                                              |
+| Aristen et Josoa | ChatGPT — modèle/version non précisé                     | Aide à la compréhension de l’algorithme, explications, réflexion sur l’implémentation et aide au débogage                                                                                                                                                                                      | Partie 1 : `sac_a_dos.py`, `tests/test_sac_a_dos.py`                                                     |
+| Aristen          | GitHub Copilot dans VS Code — modèle/version non précisé | Assistance à la vérification de la Partie 1 : lancement de la suite de tests unitaires, lecture et interprétation des résultats (19 tests réussis), contrôle des comportements de `valider`, `choisir`, `tentative` et `solveur_budget`, puis aide à l’audit et à la rédaction du compte rendu | Partie 1 : `tests/test_sac_a_dos.py`, vérifications de `sac_a_dos.py` ; compte rendu : `RENDU_README.md` |
 
 ### Principales invites (prompts)
 
@@ -270,8 +266,8 @@ Copiez les invites les plus importantes telles qu'elles ont été écrites, en i
 
 ### Ce que nous avons fait des réponses
 
-| Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
-|---|---|---|---|
+| Partie   | Repris tel quel             | Modifié (comment, pourquoi) | Rejeté (pourquoi)           |
+| -------- | --------------------------- | --------------------------- | --------------------------- |
 | Partie 1 | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] |
 | Partie 2 | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] |
 | Partie 3 | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] | [À CONFIRMER PAR LE GROUPE] |
@@ -286,12 +282,12 @@ La suite de tests unitaires de la Partie 1 a été lancée avec `py -m unittest 
 
 ## 8. Répartition du travail
 
-| Membre | Contributions principales (parties, fichiers, fonctions) |
-|---|---|
-| Josoa | Partie 1 — [contributions précises à confirmer] |
-| Aristen | Partie 1 — [contributions précises à confirmer] |
-| Loïc | Partie 2 — [contributions précises à confirmer] |
-| Rigo | Partie 3 — [contributions précises à confirmer] |
+| Membre  | Contributions principales (parties, fichiers, fonctions) |
+| ------- | -------------------------------------------------------- |
+| Josoa   | Partie 1 — [contributions précises à confirmer]          |
+| Aristen | Partie 1 — [contributions précises à confirmer]          |
+| Loïc    | Partie 2 — [contributions précises à confirmer]          |
+| Rigo    | Partie 3 — [contributions précises à confirmer]          |
 
 ---
 
@@ -303,9 +299,9 @@ Le brouillon du compte rendu déclare l’utilisation de ChatGPT et la consultat
 
 Chaque membre doit vérifier les informations, compléter les marqueurs, puis confirmer personnellement que ce compte rendu décrit fidèlement le travail du groupe, que la section 7 est complète et qu’il peut expliquer le code rendu.
 
-| Membre | Date |
-|---|---|
+| Membre  | Date                         |
+| ------- | ---------------------------- |
 | Aristen | [À COMPLÉTER À LA SIGNATURE] |
-| Loïc | [À COMPLÉTER À LA SIGNATURE] |
-| Josoa | [À COMPLÉTER À LA SIGNATURE] |
-| Rigo | [À COMPLÉTER À LA SIGNATURE] |
+| Loïc    | [À COMPLÉTER À LA SIGNATURE] |
+| Josoa   | [À COMPLÉTER À LA SIGNATURE] |
+| Rigo    | [À COMPLÉTER À LA SIGNATURE] |
